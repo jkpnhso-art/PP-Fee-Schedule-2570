@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบเลือกเบิกบริการสร้างเสริมสุขภาพและป้องกันโรค (PP) ปี 2570 | รพ.ค่ายจักรพงษ์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --primary-soft: #e8f5e9;
+      --accent: #f59e0b;
+      --danger: #c62828;
+      --danger-soft: #ffebee;
+      --info: #0277bd;
+      --info-soft: #e1f5fe;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #144518 0%, #2e7d32 100%);
+      color: #fff;
+      padding: 20px 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; font-weight: 700; }
+    .brand p { margin: 4px 0 0; font-size: 0.92rem; opacity: 0.92; }
+    .badge-year {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .notice-bar {
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: grid;
+      gap: 8px;
+    }
+    .notice {
+      background: var(--danger-soft);
+      border-left: 5px solid var(--danger);
+      color: #7f1d1d;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+    .notice-info {
+      background: var(--info-soft);
+      border-left: 5px solid var(--info);
+      color: #01579b;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 16px auto 40px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .container { grid-template-columns: 1fr; }
+      .summary-panel { position: static !important; }
+    }
+
+    .filter-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .search-row input, .search-row select {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+    }
+    .search-row input { flex: 1; min-width: 240px; }
+    .search-row input:focus, .search-row select:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      font-family: inherit;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--primary-soft); border-color: var(--primary-light); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .group-header {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 18px 0 8px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+    }
+    .service-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid transparent;
+    }
+    .service-card.canceled {
+      background: #fafafa;
+      border: 1px dashed #d1d5db;
+      opacity: 0.85;
+    }
+    .service-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .service-title { font-weight: 700; font-size: 1rem; color: #111827; margin: 0; }
+    .service-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tag-eclaim { background: #e3f2fd; color: #1565c0; }
+    .tag-ktb { background: #e0f7fa; color: #00695c; }
+    .tag-nprp { background: #f3e5f5; color: #6a1b9a; }
+    .tag-ntip { background: #fff3e0; color: #e65100; }
+    .tag-cancel { background: #ffebee; color: #b71c1c; }
+
+    .code-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .code-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .pill-icd { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .pill-act { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 10px;
+      border-top: 1px solid #f0f2f0;
+      border-radius: 8px;
+    }
+    .item-row:hover { background: #f9fbf9; }
+    .item-row.selected { background: var(--primary-soft); }
+    .item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+    }
+    .item-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .item-name { font-size: 0.93rem; font-weight: 500; }
+    .item-note { font-size: 0.79rem; color: var(--muted); margin-top: 2px; }
+    .item-price {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      font-size: 0.95rem;
+      text-align: right;
+    }
+    .item-unit { display: block; font-weight: 400; font-size: 0.75rem; color: var(--muted); }
+
+    .summary-panel {
+      position: sticky;
+      top: 16px;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+    .summary-panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .count-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    .selected-list { max-height: 360px; overflow-y: auto; margin-bottom: 12px; }
+    .empty-state { text-align: center; color: var(--muted); padding: 26px 10px; font-size: 0.9rem; }
+    .sel-item { padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 0.87rem; }
+    .sel-item-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+    .sel-item-codes { font-size: 0.75rem; color: #4b5563; margin-top: 2px; }
+    .sel-item-ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .qty-btn { border: none; background: #f3f4f6; width: 26px; height: 26px; cursor: pointer; font-weight: 700; }
+    .qty-val { min-width: 28px; text-align: center; font-weight: 600; }
+    .remove-btn { background: none; border: none; color: var(--danger); font-size: 0.8rem; cursor: pointer; }
+    .program-breakdown {
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.83rem;
+      margin-bottom: 12px;
+    }
+    .prog-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0;
+      border-top: 2px solid var(--primary-soft);
+      font-weight: 700;
+    }
+    .total-amount { font-size: 1.4rem; color: var(--primary); }
+    .action-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--primary); color: #fff; grid-column: span 2; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger-outline { background: #fff; border: 1px solid #fecaca; color: var(--danger); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 18px 16px 32px; }
+
+    @media print {
+      header, .notice-bar, .left-col, .action-btns, .remove-btn, .qty-btn, footer { display: none !important; }
+      .container { display: block; margin: 0; padding: 0; }
+      .summary-panel { box-shadow: none; border: 1px solid #ccc; position: static; }
+      .selected-list { max-height: none; }
+      .summary-panel::before {
+        content: "ใบสรุปรายการขอเบิกบริการสร้างเสริมสุขภาพและป้องกันโรค (PP) ปีงบประมาณ 2570 - รพ.ค่ายจักรพงษ์";
+        display: block;
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>ระบบเลือกเบิกบริการสร้างเสริมสุขภาพและป้องกันโรค (PP) ปีงบประมาณ 2570</h1>
+      <p>ศูนย์เก็บเงินรายได้ / งานประกันสุขภาพ โรงพยาบาลค่ายจักรพงษ์ (อ้างอิงอัตราเขต 1–12)</p>
+    </div>
+    <div class="badge-year">สปสช. PPFS ปีงบ 2570</div>
+  </div>
+</header>
+
+<div class="notice-bar">
+  <div class="notice">
+    <strong>ประเด็นสำคัญปีงบประมาณ 2570:</strong> ยกเลิกการเบิกแยก <strong>ค่าบริการให้วัคซีนป้องกันโรค</strong> (เดิมรายการที่ 25 อัตรา 20 บาท/โดส) โดยย้ายไปรวมอยู่ในงบเหมาจ่ายรายหัว (PPB) แล้ว
+  </div>
+  <div class="notice-info">
+    <strong>หมายเหตุรหัส HOSxP:</strong> รหัส <code>ICD-10</code> เป็นรหัสมาตรฐานกลุ่ม Z-code แนะนำให้ตรวจสอบรหัส <code>icode / nhso_adp_code / Special PP</code> ในฐานข้อมูล HOSxP ของ รพ.ค่ายจักรพงษ์ ก่อนส่งออกเคลมทุกครั้ง
+  </div>
+</div>
+
+<div class="container">
+  <div class="left-col">
+    <div class="filter-card">
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="ค้นหาชื่อกิจกรรม, รหัส ICD-10 (เช่น Z34, Z12.4), รายการตรวจ..." />
+        <select id="programFilter">
+          <option value="ALL">ทุกช่องทางส่งเบิก</option>
+          <option value="e-Claim">e-Claim</option>
+          <option value="KTB">KTB</option>
+          <option value="NPRP">NPRP</option>
+          <option value="NTIP">NTIP / TB Data Hub</option>
+        </select>
+      </div>
+      <div class="tabs" id="groupTabs">
+        <button class="tab-btn active" data-group="ALL">ทั้งหมด</button>
+        <button class="tab-btn" data-group="pregnant">1. กลุ่มหญิงตั้งครรภ์</button>
+        <button class="tab-btn" data-group="children">2. เด็ก 0–5 ปี และ 6–12 ปี</button>
+        <button class="tab-btn" data-group="adult">3. กลุ่มอายุ 12–59 ปี+ / กลุ่มเสี่ยง</button>
+      </div>
+    </div>
+
+    <div id="catalogContainer"></div>
+  </div>
+
+  <aside class="summary-panel">
+    <h2>
+      <span>รายการที่เลือกเบิก</span>
+      <span class="count-pill" id="selectedCount">0 รายการ</span>
+    </h2>
+
+    <div class="selected-list" id="selectedList">
+      <div class="empty-state">ยังไม่ได้เลือกรายการ<br>ติ๊กเลือกรายการบริการทางด้านซ้ายได้เลยครับ</div>
+    </div>
+
+    <div class="program-breakdown" id="programBreakdown" style="display:none;"></div>
+
+    <div class="total-box">
+      <span>ยอดรวมขอเบิกทั้งหมด</span>
+      <span class="total-amount" id="totalAmount">0 บาท</span>
+    </div>
+
+    <div class="action-btns">
+      <button class="btn btn-primary" onclick="copyForLine()">คัดลอกสรุปส่ง LINE</button>
+      <button class="btn btn-outline" onclick="window.print()">พิมพ์ / PDF</button>
+      <button class="btn btn-danger-outline" onclick="clearAll()">ล้างรายการ</button>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  อ้างอิงเอกสาร: หลักเกณฑ์ วิธีการ เงื่อนไข การขอรับค่าใช้จ่ายบริการสร้างเสริมสุขภาพและป้องกันโรค สปสช. ปีงบประมาณ 2570 | จัดทำสำหรับเจ้าหน้าที่หน้างาน รพ.ค่ายจักรพงษ์
+</footer>
+
+<div class="toast" id="toast">คัดลอกข้อความเรียบร้อยแล้ว</div>
+
+<script>
+const SERVICES = [
+  // ===== 1. กลุ่มหญิงตั้งครรภ์ =====
+  {
+    id: 'anc',
+    group: 'pregnant',
+    title: '1. บริการฝากครรภ์ (ANC)',
+    target: 'หญิงไทยตั้งครรภ์ ทุกสิทธิการรักษาพยาบาล',
+    program: 'e-Claim',
+    items: [
+      { id: 'anc-1', name: 'ค่าบริการดูแลการฝากครรภ์ (รวมยาเสริมธาตุเหล็ก กรดโฟลิก ไอโอดีน)', price: 360, unit: 'บาท/ครั้ง', icd10: 'Z34.0 / Z34.8', act: 'HOSxP: เมนู ANC + แฟ้ม ANC' },
+      { id: 'anc-2', name: 'ค่าตรวจทางห้องปฏิบัติการชุดแรก (ซิฟิลิส, HIV Ab, HBsAg, CBC+MCV/DCIP, ABO/Rh ครบทุกรายการ)', price: 600, unit: 'บาท/การตั้งครรภ์', icd10: 'Z34.0 / Z34.8', act: 'HOSxP: Lab ชุดแรก ANC (ผูก ADP)' },
+      { id: 'anc-3', name: 'ค่าตรวจทางห้องปฏิบัติการชุดที่สอง (ซิฟิลิส และ HIV Ab เมื่อใกล้คลอด)', price: 190, unit: 'บาท/การตั้งครรภ์', icd10: 'Z34.0 / Z34.8', act: 'HOSxP: Lab ชุดที่ 2 ANC (ผูก ADP)' },
+      { id: 'anc-4', name: 'ค่าบริการตรวจอัลตราซาวด์ (เขต 1–12)', price: 400, unit: 'บาท/การตั้งครรภ์', icd10: 'Z34.0 / Z34.8', act: 'HOSxP: หัตถการ U/S ANC (ICD-9: 88.78)' },
+      { id: 'anc-5', name: 'บริการตรวจสุขภาพช่องปากและขัดทำความสะอาดฟัน', price: 500, unit: 'บาท/การตั้งครรภ์', icd10: 'Z01.2 / Z34.8', act: 'HOSxP: ทันตกรรม ANC (แฟ้ม DENTAL)' }
+    ]
+  },
+  {
+    id: 'thal-preg',
+    group: 'pregnant',
+    title: '2. บริการป้องกันและควบคุมโรคโลหิตจางธาลัสซีเมียในหญิงตั้งครรภ์',
+    target: 'หญิงตั้งครรภ์และสามี/คู่ คนไทยทุกสิทธิ ที่มีผลคัดกรองผิดปกติทั้งคู่',
+    program: 'NPRP',
+    items: [
+      { id: 'tp-1', name: 'ตรวจยืนยัน Hb typing', price: 270, unit: 'บาท/การตั้งครรภ์/คน', icd10: 'Z13.0 / Z34.8', act: 'บันทึก NPRP + Lab HOSxP' },
+      { id: 'tp-2', name: 'ตรวจยืนยัน Alpha-thalassemia 1 (PCR)', price: 800, unit: 'บาท/การตั้งครรภ์/คน', icd10: 'Z13.0 / Z34.8', act: 'บันทึก NPRP + Lab PCR' },
+      { id: 'tp-3', name: 'ตรวจยืนยัน Beta-thalassemia (Mutation analysis)', price: 3000, unit: 'บาท/คน', icd10: 'Z13.0 / Z34.8', act: 'บันทึก NPRP + Lab DNA' },
+      { id: 'tp-4', name: 'ค่าทำหัตถการวินิจฉัยทารกในครรภ์ (PND: CVS / Amniocentesis / Cordocentesis)', price: 2500, unit: 'บาท/การตั้งครรภ์', icd10: 'Z36.0 / O35.8', act: 'บันทึก NPRP (ICD-9: 75.1)' },
+      { id: 'tp-5', name: 'ตรวจสิ่งส่งตรวจทารกในครรภ์: DNA Based Analysis', price: 3000, unit: 'บาท/การตั้งครรภ์', icd10: 'Z36.0', act: 'บันทึก NPRP' },
+      { id: 'tp-6', name: 'ตรวจสิ่งส่งตรวจทารกในครรภ์: Hemoglobin typing', price: 270, unit: 'บาท/การตั้งครรภ์', icd10: 'Z36.0', act: 'บันทึก NPRP' }
+    ]
+  },
+  {
+    id: 'thal-syph',
+    group: 'pregnant',
+    title: '3. บริการคัดกรองธาลัสซีเมียในสามี/คู่ และคัดกรองโรคซิฟิลิส',
+    target: 'สามี/คู่ของหญิงตั้งครรภ์ (ซิฟิลิสครอบคลุมผู้ต้องขังไม่เกิน 3 ครั้ง/ปี และกลุ่มเสี่ยงไม่เกิน 2 ครั้ง/ปี)',
+    program: 'NPRP',
+    items: [
+      { id: 'ts-1', name: 'คัดกรองธาลัสซีเมียในสามี/คู่ (CBC+MCV และ/หรือ DCIP/HbE)', price: 120, unit: 'บาท/การตั้งครรภ์', program: 'NPRP', icd10: 'Z13.0', act: 'บันทึก NPRP (คัดกรองคู่สมรส)' },
+      { id: 'ts-2', name: 'คัดกรองโรคซิฟิลิส ด้วยวิธี CIA/CLIA/RDT หรือ RPR/VDRL', price: 50, unit: 'บาท/ครั้ง', program: 'KTB', icd10: 'Z11.3', act: 'บันทึก KTB Health Platform' },
+      { id: 'ts-3', name: 'ตรวจยืนยันโรคซิฟิลิส ด้วยวิธี TPHA หรือ TPPA', price: 100, unit: 'บาท/ครั้ง', program: 'KTB', icd10: 'Z11.3', act: 'บันทึก KTB Health Platform' }
+    ]
+  },
+  {
+    id: 'down',
+    group: 'pregnant',
+    title: '4. บริการป้องกันและควบคุมกลุ่มอาการดาวน์ในหญิงตั้งครรภ์',
+    target: 'หญิงไทยตั้งครรภ์ ทุกสิทธิการรักษาพยาบาล',
+    program: 'NPRP',
+    items: [
+      { id: 'dw-1', name: 'ค่าบริการเจาะเลือดเพื่อส่งตรวจ', price: 100, unit: 'บาท/การตั้งครรภ์', icd10: 'Z36.8', act: 'บันทึก NPRP (เจาะเลือด)' },
+      { id: 'dw-2', name: 'ค่าบริการเจาะเลือดพร้อมจัดส่งเลือดเพื่อส่งตรวจ', price: 200, unit: 'บาท/การตั้งครรภ์', icd10: 'Z36.8', act: 'บันทึก NPRP (เจาะ+ส่ง)' },
+      { id: 'dw-3', name: 'คัดกรองด้วยวิธีไม่รุกล้ำ (NIPT)', price: 2500, unit: 'บาท/การตั้งครรภ์', icd10: 'Z36.0 / Z36.8', act: 'บันทึก NPRP (NIPT)' },
+      { id: 'dw-4', name: 'คัดกรองด้วยวิธี NIPT พร้อมจัดบริการไปรับเลือด', price: 2600, unit: 'บาท/การตั้งครรภ์', icd10: 'Z36.0 / Z36.8', act: 'บันทึก NPRP (NIPT+รับเลือด)' },
+      { id: 'dw-5', name: 'คัดกรองด้วยวิธี Quadruple test', price: 1200, unit: 'บาท/การตั้งครรภ์', icd10: 'Z36.8', act: 'บันทึก NPRP (Quad test)' },
+      { id: 'dw-6', name: 'คัดกรองด้วยวิธี Quadruple test พร้อมจัดบริการไปรับซีรั่ม', price: 1300, unit: 'บาท/การตั้งครรภ์', icd10: 'Z36.8', act: 'บันทึก NPRP (Quad+รับซีรั่ม)' },
+      { id: 'dw-7', name: 'หัตถการวินิจฉัยทารกในครรภ์ (Amniocentesis / Cordocentesis)', price: 2500, unit: 'บาท/การตั้งครรภ์', icd10: 'Z36.0', act: 'บันทึก NPRP (ICD-9: 75.1)' },
+      { id: 'dw-8', name: 'ตรวจยืนยันโครโมโซมทารกในครรภ์', price: 2500, unit: 'บาท/การตั้งครรภ์', icd10: 'Z36.0', act: 'บันทึก NPRP (Chromosome)' }
+    ]
+  },
+  {
+    id: 'postpartum',
+    group: 'pregnant',
+    title: '5. การตรวจหลังคลอด',
+    target: 'หญิงหลังคลอดคนไทย ทุกสิทธิ (ไม่เกิน 3 ครั้ง: วันที่ 1–7, 8–15, 16–42)',
+    program: 'e-Claim',
+    items: [
+      { id: 'pp-1', name: 'ค่าบริการตรวจหลังคลอด (ไม่เกิน 3 ครั้ง)', price: 150, unit: 'บาท/ครั้ง', icd10: 'Z39.2', act: 'HOSxP: เมนู Postnatal (แฟ้ม POSTNATAL)' },
+      { id: 'pp-2', name: 'ค่ายาเสริมธาตุเหล็ก กรดโฟลิก ไอโอดีน (ครั้งละ 3 เดือน ไม่เกิน 2 ครั้ง)', price: 135, unit: 'บาท/ครั้ง', icd10: 'Z39.2', act: 'HOSxP: จ่ายยาหลังคลอด (ผูก ADP)' }
+    ]
+  },
+  {
+    id: 'upt',
+    group: 'pregnant',
+    title: '6. บริการทดสอบการตั้งครรภ์',
+    target: 'หญิงวัยเจริญพันธุ์ที่สงสัยตั้งครรภ์/ประจำเดือนขาด ทุกสิทธิ (ไม่เกิน 4 ครั้ง/ปี)',
+    program: 'e-Claim',
+    items: [
+      { id: 'upt-1', name: 'ค่าบริการทดสอบการตั้งครรภ์ / ชุดทดสอบด้วยตนเอง', price: 75, unit: 'บาท/ครั้ง', note: 'หน่วยบริการประจำส่งผ่าน e-Claim / KTB', icd10: 'Z32.0', act: 'HOSxP: Lab UPT (ผูก ADP e-Claim)' }
+    ]
+  },
+
+  // ===== 2. เด็ก 0-5 และ 6-12 ปี =====
+  {
+    id: 'tsh',
+    group: 'children',
+    title: '7. บริการป้องกันและควบคุมภาวะพร่องฮอร์โมนไทรอยด์ (TSH)',
+    target: 'เด็กไทยแรกเกิดทุกคน ทุกสิทธิ',
+    program: 'NPRP',
+    items: [
+      { id: 'tsh-1', name: 'ค่าตรวจคัดกรอง TSH (รวมค่าขนส่ง)', price: 135, unit: 'บาท/ครั้ง/คน', icd10: 'Z13.2', act: 'บันทึก NPRP + Lab Newborn TSH' },
+      { id: 'tsh-2', name: 'ค่าบริการติดตามและตรวจยืนยัน TSH', price: 350, unit: 'บาท/ครั้ง/คน', icd10: 'Z13.2 / E03.1', act: 'บันทึก NPRP (Confirm TSH)' }
+    ]
+  },
+  {
+    id: 'tms',
+    group: 'children',
+    title: '8. การตรวจคัดกรองโรคพันธุกรรมเมตาบอลิกด้วยเครื่อง TMS',
+    target: 'เด็กไทยแรกเกิดทุกคน ทุกสิทธิ',
+    program: 'NPRP',
+    items: [
+      { id: 'tms-1', name: 'ค่าตรวจคัดกรองโรคพันธุกรรมเมตาบอลิกด้วยเครื่อง TMS (รวมค่าขนส่ง)', price: 500, unit: 'บาท/ครั้ง/คน', icd10: 'Z13.2', act: 'บันทึก NPRP (Expanded NBS/TMS)' }
+    ]
+  },
+  {
+    id: 'glasses',
+    group: 'children',
+    title: '9. บริการแว่นตาเด็กที่มีสายตาผิดปกติ',
+    target: 'เด็กไทยอายุ 3–12 ปี (อนุบาล 1 – ป.6) ทุกสิทธิ',
+    program: 'e-Claim',
+    items: [
+      { id: 'gl-1', name: 'เลนส์สายตาผิดปกติทั่วไป (Stock lens: -6.0 ถึง +6.0 / เอียงไม่เกิน -2.0 D)', price: 800, unit: 'บาท/คน/ปี', icd10: 'H52.0–H52.2 / Z01.0', act: 'HOSxP: ผูก ADP แว่นตาเด็ก (Stock)' },
+      { id: 'gl-2', name: 'เลนส์สายตาผิดปกติสั่งตัดพิเศษ (Lab lens)', price: 1000, unit: 'บาท/คน/ปี', icd10: 'H52.0–H52.2 / Z01.0', act: 'HOSxP: ผูก ADP แว่นตาเด็ก (Lab)' }
+    ]
+  },
+  {
+    id: 'anemia-child',
+    group: 'children',
+    title: '10. บริการคัดกรองภาวะโลหิตจางจากการขาดธาตุเหล็ก (เด็ก)',
+    target: 'อายุ 6–12 เดือน (1 ครั้ง) และอายุ 3–5 ปี (1 ครั้ง) ทุกสิทธิ',
+    program: 'e-Claim',
+    items: [
+      { id: 'ac-1', name: 'ค่าตรวจความเข้มข้นของเม็ดเลือดแดง (Hb หรือ Hct)', price: 30, unit: 'บาท/ครั้ง/ช่วงอายุ', icd10: 'Z13.0', act: 'HOSxP: Lab Hb/Hct + Special PP' }
+    ]
+  },
+  {
+    id: 'iron-child',
+    group: 'children',
+    title: '11. บริการยาเสริมธาตุเหล็กเพื่อป้องกันโลหิตจางฯ (เด็ก)',
+    target: 'เด็กไทยอายุ 6–12 เดือน ทุกสิทธิ',
+    program: 'KTB',
+    items: [
+      { id: 'ic-1', name: 'บริการให้ยาน้ำเสริมธาตุเหล็ก', price: 50, unit: 'บาท/ครั้ง/ปีงบประมาณ', icd10: 'Z29.8', act: 'บันทึก KTB + จ่ายยาน้ำธาตุเหล็ก' }
+    ]
+  },
+
+  // ===== 3. กลุ่มอายุ 12-59 ปี+ =====
+  {
+    id: 'ca-oral',
+    group: 'adult',
+    title: '12. บริการคัดกรองรอยโรคเสี่ยงมะเร็งและมะเร็งช่องปาก (CA Oral Screening)',
+    target: 'ประชาชนไทยอายุ 40 ปีขึ้นไป ทุกสิทธิ',
+    program: 'e-Claim',
+    items: [
+      { id: 'co-1', name: 'ค่าบริการตัดและตรวจชิ้นเนื้อ (biopsy และตรวจทางพยาธิวิทยา)', price: 600, unit: 'บาท/ครั้ง/คน', icd10: 'Z12.8', act: 'HOSxP: ทันตกรรม/Biopsy (ICD-9: 27.24)' }
+    ]
+  },
+  {
+    id: 'cervix',
+    group: 'adult',
+    title: '13. บริการตรวจคัดกรองมะเร็งปากมดลูก',
+    target: 'หญิงไทยอายุ 30–59 ปี หรือ 15–29 ปีที่มีความเสี่ยงสูง (1 ครั้งทุก 5 ปี)',
+    program: 'KTB',
+    items: [
+      { id: 'cx-1', name: 'คัดกรองด้วยวิธี Pap smear หรือ VIA', price: 250, unit: 'บาท/ครั้ง', icd10: 'Z12.4', act: 'บันทึก KTB (Pap smear / VIA)' },
+      { id: 'cx-2', name: 'HPV DNA Test: ค่าบริการเก็บตัวอย่าง (รวม self sampling)', price: 50, unit: 'บาท/ครั้ง', icd10: 'Z12.4', act: 'บันทึก KTB (เก็บตัวอย่าง HPV)' },
+      { id: 'cx-3', name: 'HPV DNA Test: น้ำยา 2 สายพันธุ์ (HPV 16,18 and other types)', price: 280, unit: 'บาท/ครั้ง', icd10: 'Z12.4', act: 'บันทึก KTB (Lab HPV 2 Type)' },
+      { id: 'cx-4', name: 'HPV DNA Test: น้ำยา 14 สายพันธุ์ (HPV 14 high risk types)', price: 370, unit: 'บาท/ครั้ง', icd10: 'Z12.4', act: 'บันทึก KTB (Lab HPV 14 Type)' },
+      { id: 'cx-5', name: 'บริการตรวจทางเซลล์วิทยา Liquid based cytology (LBC)', price: 250, unit: 'บาท/ครั้ง', icd10: 'Z12.4', act: 'บันทึก KTB (LBC)' },
+      { id: 'cx-6', name: 'ตรวจยืนยัน Colposcope รวมตัดชิ้นเนื้อ (Biopsy/LEEP) และพยาธิวิทยา', price: 900, unit: 'บาท/ครั้ง', icd10: 'Z12.4 / R87.6', act: 'บันทึก KTB (ICD-9: 70.21 / 67.32)' },
+      { id: 'cx-7', name: 'ตรวจติดตามซ้ำด้วย Pap smear ภายใน 1 ปี (หลัง LBC ผลลบ)', price: 250, unit: 'บาท/ครั้ง', icd10: 'Z08.8 / Z12.4', act: 'บันทึก KTB (Follow-up Pap)' }
+    ]
+  },
+  {
+    id: 'brca',
+    group: 'adult',
+    title: '14. บริการตรวจยีน BRCA1/BRCA2',
+    target: 'อายุ 18 ปี+ กลุ่มผู้ป่วยมะเร็งเต้านมเสี่ยงสูงและญาติสายตรง (1 ครั้งตลอดชีวิต)',
+    program: 'e-Claim',
+    items: [
+      { id: 'br-1', name: 'ประเมินความเสี่ยง ให้คำปรึกษา เก็บและจัดส่งตัวอย่างสิ่งส่งตรวจ', price: 500, unit: 'บาท/คน', icd10: 'Z15.0 / Z80.3', act: 'HOSxP: ผูก ADP BRCA Counseling' },
+      { id: 'br-2', name: 'ตรวจยีน BRCA1/BRCA2 กลุ่มผู้ป่วยมะเร็งเต้านมเสี่ยงสูง (จ่ายตามจริงไม่เกิน)', price: 10000, unit: 'บาท/คน', icd10: 'C50.- / Z15.0', act: 'HOSxP: ผูก ADP BRCA1/2 (ผู้ป่วย)' },
+      { id: 'br-3', name: 'ตรวจยีน BRCA1/BRCA2 กลุ่มญาติสายตรง (จ่ายตามจริงไม่เกิน)', price: 2500, unit: 'บาท/คน', icd10: 'Z80.3 / Z15.0', act: 'HOSxP: ผูก ADP BRCA1/2 (ญาติ)' }
+    ]
+  },
+  {
+    id: 'fit',
+    group: 'adult',
+    title: '15. บริการตรวจคัดกรองมะเร็งลำไส้ใหญ่และลำไส้ตรง (FIT Test)',
+    target: 'ประชากรไทยอายุ 50–70 ปี ทุกสิทธิ (1 ครั้งทุก 2 ปี)',
+    program: 'e-Claim',
+    items: [
+      { id: 'fit-1', name: 'ตรวจหาเลือดแฝงในอุจจาระ (FIT Test) พร้อมให้คำปรึกษาและส่งต่อ', price: 60, unit: 'บาท/ครั้ง', note: 'ส่งผ่าน e-Claim หรือ KTB', icd10: 'Z12.1', act: 'HOSxP: Lab FIT Test + Special PP' }
+    ]
+  },
+  {
+    id: 'anemia-teen',
+    group: 'adult',
+    title: '16. บริการคัดกรองโลหิตจางจากการขาดธาตุเหล็ก (เขต 1–12)',
+    target: 'หญิงไทยอายุ 13–24 ปี ทุกสิทธิ',
+    program: 'e-Claim',
+    items: [
+      { id: 'at-1', name: 'ค่าบริการเจาะเลือดเพื่อตรวจนับเม็ดเลือดสมบูรณ์ (CBC)', price: 65, unit: 'บาท/คน', icd10: 'Z13.0', act: 'HOSxP: Lab CBC (ผูก ADP)' }
+    ]
+  },
+  {
+    id: 'iron-teen',
+    group: 'adult',
+    title: '17. บริการยาเม็ดเสริมธาตุเหล็ก (เขต 1–12)',
+    target: 'หญิงไทยอายุ 13–45 ปี ทุกสิทธิ (สัปดาห์ละ 1 ครั้ง รวม 52 เม็ด/ปี)',
+    program: 'e-Claim',
+    items: [
+      { id: 'it-1', name: 'ค่าบริการยาเม็ดเสริมธาตุเหล็กและกรดโฟลิก', price: 80, unit: 'บาท/คน/ปี', icd10: 'Z29.8', act: 'HOSxP: จ่ายยา Ferrofolic (ผูก ADP)' }
+    ]
+  },
+  {
+    id: 'fluoride',
+    group: 'adult',
+    title: '18. บริการเคลือบฟลูออไรด์',
+    target: 'อายุ 25–59 ปีกลุ่มเสี่ยง และผู้ต้องขัง (ไม่เกิน 2 ครั้ง/คน/ปี)',
+    program: 'e-Claim',
+    items: [
+      { id: 'fl-1', name: 'เคลือบฟลูออไรด์วาร์นิชความเข้มข้นสูง 22,600 ppm', price: 100, unit: 'บาท/ครั้ง', note: 'กรณีผู้ต้องขังส่งผ่าน KTB', icd10: 'Z29.8 / Z01.2', act: 'HOSxP: ทันตกรรม (แฟ้ม DENTAL)' }
+    ]
+  },
+  {
+    id: 'abortion',
+    group: 'adult',
+    title: '19. บริการป้องกันการยุติการตั้งครรภ์ที่ไม่ปลอดภัย',
+    target: 'หญิงไทยทุกอายุ ทุกสิทธิ ตาม พ.ร.บ.แก้ไขเพิ่มเติมประมวลกฎหมายอาญาฯ',
+    program: 'e-Claim',
+    items: [
+      { id: 'ab-1', name: 'ยุติการตั้งครรภ์ด้วยยา (Mifepristone+Misoprostol) หรือวิธีศัลยกรรม (MVA/EVA)', price: 3000, unit: 'บาท/การตั้งครรภ์', icd10: 'O04.9', act: 'HOSxP: ผูก ADP (ICD-9: 69.51)' }
+    ]
+  },
+  {
+    id: 'tb',
+    group: 'adult',
+    title: '20. บริการตรวจคัดกรองและค้นหาวัณโรคในกลุ่มเสี่ยงสูง',
+    target: 'กลุ่มเสี่ยงสูง 7 กลุ่ม ทุกสิทธิ',
+    program: 'NTIP',
+    items: [
+      { id: 'tb-1', name: 'ถ่ายภาพรังสีทรวงอก Chest X-ray (CXR)', price: 100, unit: 'บาท/ครั้ง', icd10: 'Z11.1', act: 'บันทึก NTIP / TB Data Hub (CXR)' },
+      { id: 'tb-2', name: 'TB-LAMP', price: 200, unit: 'บาท/ครั้ง', icd10: 'Z11.1 / R05', act: 'บันทึก NTIP (TB-LAMP)' },
+      { id: 'tb-3', name: 'Real-time PCR (Xpert MTB/RIF)', price: 500, unit: 'บาท/ครั้ง', icd10: 'Z11.1 / R05', act: 'บันทึก NTIP (GeneXpert)' },
+      { id: 'tb-4', name: 'Real-time PCR MTB/MDR', price: 600, unit: 'บาท/ครั้ง', icd10: 'Z11.1 / U84.3', act: 'บันทึก NTIP (PCR MTB/MDR)' },
+      { id: 'tb-5', name: 'Line Probe Assay (LPA)', price: 600, unit: 'บาท/ครั้ง', icd10: 'Z11.1 / U84.3', act: 'บันทึก NTIP (First-line LPA)' },
+      { id: 'tb-6', name: 'ตรวจด้วยวิธี AFB (ไม่เกิน 3 ครั้ง/ปี)', price: 20, unit: 'บาท/ครั้ง', icd10: 'Z11.1 / R05', act: 'บันทึก NTIP (Lab AFB)' },
+      { id: 'tb-7', name: 'เพาะเลี้ยงเชื้อ Culture (Solid media)', price: 200, unit: 'บาท/ครั้ง', icd10: 'Z11.1 / A15.-', act: 'บันทึก NTIP (Culture Solid)' },
+      { id: 'tb-8', name: 'เพาะเลี้ยงเชื้อ Culture (Liquid media)', price: 300, unit: 'บาท/ครั้ง', icd10: 'Z11.1 / A15.-', act: 'บันทึก NTIP (Culture Liquid)' },
+      { id: 'tb-9', name: 'ตรวจดื้อยา Second-line (SL-LPA หรือ Real-time PCR MTB/XDR)', price: 700, unit: 'บาท/ครั้ง', icd10: 'U84.3', act: 'บันทึก NTIP (Second-line)' }
+    ]
+  },
+  {
+    id: 'hbv',
+    group: 'adult',
+    title: '21. การตรวจคัดกรองโรคไวรัสตับอักเสบบี (HBsAg)',
+    target: 'ประชากรไทยที่เกิดก่อนปี 2535 ทุกสิทธิ (1 ครั้งตลอดชีวิต)',
+    program: 'KTB',
+    items: [
+      { id: 'hbv-1', name: 'ค่าบริการตรวจคัดกรอง HBsAg (Rapid test / Immunoassay)', price: 50, unit: 'บาท/ครั้ง/คน', icd10: 'Z11.5', act: 'บันทึก KTB (Lab HBsAg)' }
+    ]
+  },
+  {
+    id: 'hcv',
+    group: 'adult',
+    title: '22. การตรวจคัดกรองและตรวจยืนยันโรคไวรัสตับอักเสบซี',
+    target: 'เกิดก่อนปี 2535 (1 ครั้งตลอดชีวิต) และกลุ่มเสี่ยง 5 กลุ่ม (ปีละ 1 ครั้ง)',
+    program: 'KTB',
+    items: [
+      { id: 'hcv-1', name: 'คัดกรอง Anti-HCV (Rapid test / เครื่องอัตโนมัติ)', price: 50, unit: 'บาท/ครั้ง/คน', program: 'KTB', icd10: 'Z11.5', act: 'บันทึก KTB (Anti-HCV)' },
+      { id: 'hcv-2', name: 'ตรวจยืนยัน HCV core antigen (ไม่เกิน 2 ครั้ง/ปี)', price: 400, unit: 'บาท/ครั้ง', program: 'e-Claim', icd10: 'B18.2 / Z11.5', act: 'HOSxP: ผูก ADP e-Claim' },
+      { id: 'hcv-3', name: 'ตรวจยืนยัน HCV RNA (ไม่เกิน 2 ครั้ง/ปี)', price: 1690, unit: 'บาท/ครั้ง', program: 'e-Claim', icd10: 'B18.2 / Z11.5', act: 'HOSxP: ผูก ADP e-Claim' }
+    ]
+  },
+  {
+    id: 'fp',
+    group: 'adult',
+    title: '23. บริการวางแผนครอบครัวและการป้องกันการตั้งครรภ์ไม่พึงประสงค์',
+    target: 'หญิงไทยวัยเจริญพันธุ์ ทุกสิทธิ',
+    program: 'e-Claim',
+    items: [
+      { id: 'fp-1', name: 'ยาเม็ดคุมกำเนิดชนิดฮอร์โมนรวม (ไม่เกิน 3 แผง/ครั้ง, 13 แผง/ปี)', price: 40, unit: 'บาท/แผง', icd10: 'Z30.4', act: 'HOSxP: แฟ้ม FP + จ่ายยาคุมรวม' },
+      { id: 'fp-2', name: 'ยาเม็ดคุมกำเนิดชนิดฮอร์โมนเดี่ยว (ไม่เกิน 3 แผง/ครั้ง, 13 แผง/ปี)', price: 80, unit: 'บาท/แผง', icd10: 'Z30.4', act: 'HOSxP: แฟ้ม FP + จ่ายยาคุมเดี่ยว' },
+      { id: 'fp-3', name: 'ยาฉีดคุมกำเนิด (ไม่เกิน 5 ครั้ง/ปี)', price: 60, unit: 'บาท/ครั้ง', icd10: 'Z30.4', act: 'HOSxP: แฟ้ม FP + ฉีด DMPA' },
+      { id: 'fp-4', name: 'ใส่ห่วงอนามัย (1 ครั้ง/ปี)', price: 800, unit: 'บาท/ครั้ง', icd10: 'Z30.1', act: 'HOSxP: แฟ้ม FP (ICD-9: 69.7)' },
+      { id: 'fp-5', name: 'ฝังยาคุมกำเนิด', price: 2150, unit: 'บาท/ครั้ง', icd10: 'Z30.0 / Z30.4', act: 'HOSxP: แฟ้ม FP (ICD-9: 99.23)' },
+      { id: 'fp-6', name: 'ถอดยาฝังคุมกำเนิด', price: 350, unit: 'บาท/ครั้ง', icd10: 'Z30.5', act: 'HOSxP: แฟ้ม FP (ICD-9: 97.79)' },
+      { id: 'fp-7', name: 'ยาเม็ดคุมกำเนิดฉุกเฉิน (ไม่เกิน 2 แผง/ปี)', price: 50, unit: 'บาท/แผง', icd10: 'Z30.3', act: 'HOSxP: แฟ้ม FP + ยาฉุกเฉิน' },
+      { id: 'fp-8', name: 'ถุงยางอนามัยและให้คำปรึกษา (กรณีไม่ได้รับงบ PP-Capitation ไม่เกิน 10 ชิ้น/ครั้ง)', price: 1, unit: 'บาท/ชิ้น', icd10: 'Z30.0', act: 'HOSxP: แฟ้ม FP (Condom)' }
+    ]
+  },
+  {
+    id: 'ov',
+    group: 'adult',
+    title: '24. บริการตรวจคัดกรองพยาธิใบไม้ในตับด้วยการตรวจปัสสาวะ (OV-RDT)',
+    target: 'อายุ 15 ปีขึ้นไป ที่มีประวัติเสี่ยง (1 ครั้ง/คน/ปีงบประมาณ)',
+    program: 'KTB',
+    items: [
+      { id: 'ov-1', name: 'ตรวจคัดกรองพยาธิใบไม้ตับด้วยปัสสาวะ (OV-RDT)', price: 150, unit: 'บาท/ครั้ง', icd10: 'Z11.6', act: 'บันทึก KTB (Urine OV-RDT)' }
+    ]
+  },
+  {
+    id: 'mammo',
+    group: 'adult',
+    title: '25. บริการตรวจคัดกรองมะเร็งเต้านมด้วยเครื่องแมมโมแกรมและอัลตราซาวด์',
+    target: 'หญิงไทยอายุ 40 ปีขึ้นไป ที่มีญาติสายตรงเป็นมะเร็งเต้านม (1 ครั้งทุก 2 ปี)',
+    program: 'e-Claim',
+    items: [
+      { id: 'mm-1', name: 'แมมโมแกรมและอัลตราซาวด์ (จ่ายตามอัตราไม่เกิน)', price: 2400, unit: 'บาท/ครั้ง', icd10: 'Z12.3 / Z80.3', act: 'HOSxP: X-ray (ICD-9: 87.37)' }
+    ]
+  },
+  {
+    id: 'dm-lipid',
+    group: 'adult',
+    title: '26. บริการคัดกรองเบาหวานและไขมันในเลือด',
+    target: 'เบาหวาน: อายุ 35–59 ปีเสี่ยง (ปีละ 1 ครั้ง) | ไขมัน: อายุ 45–70 ปี เขต 1–12 (ทุก 5 ปี)',
+    program: 'e-Claim',
+    items: [
+      { id: 'dm-1', name: 'เจาะเลือดตรวจน้ำตาล FPG (อดอาหาร 8 ชม.)', price: 40, unit: 'บาท/ครั้ง/ปี', icd10: 'Z13.1', act: 'HOSxP: Lab FPG + แฟ้ม NCDSCREEN' },
+      { id: 'dm-2', name: 'เจาะเลือดตรวจ Total Cholesterol และ HDL (อดอาหาร 8 ชม.)', price: 160, unit: 'บาท/ครั้ง/5 ปี', icd10: 'Z13.6', act: 'HOSxP: Lab Lipid (TC+HDL)' }
+    ]
+  },
+  {
+    id: 'ltbi',
+    group: 'adult',
+    title: '27. บริการคัดกรองวัณโรคระยะแฝง (Latent TB Infection)',
+    target: 'ผู้สัมผัสร่วมบ้าน/ใกล้ชิดผู้ป่วยวัณโรคปอด และกลุ่มเสี่ยงตามเกณฑ์',
+    program: 'NTIP',
+    items: [
+      { id: 'lt-1', name: 'ค่าเจาะเลือดและให้คำปรึกษา', price: 100, unit: 'บาท/ครั้ง/ปี', icd10: 'Z11.1 / Z20.1', act: 'บันทึก NTIP / TB Data Hub' },
+      { id: 'lt-2', name: 'ค่าจัดส่งตัวอย่าง', price: 100, unit: 'บาท/ครั้ง/ปี', icd10: 'Z11.1 / Z20.1', act: 'บันทึก NTIP (ค่าจัดส่ง)' },
+      { id: 'lt-3', name: 'ค่าตรวจทางห้องปฏิบัติการ IGRAs (ELISA / Chemiluminescence / Fluorescence)', price: 650, unit: 'บาท/ครั้ง/ปี', icd10: 'Z11.1 / Z20.1', act: 'บันทึก NTIP (IGRAs)' }
+    ]
+  },
+  {
+    id: 'hormone',
+    group: 'adult',
+    title: '28. บริการฮอร์โมนเพื่อการยืนยันเพศสภาพ',
+    target: 'ประชาชนที่มีความจำเป็นต้องได้รับบริการ (อายุ 18 ปีขึ้นไป)',
+    program: 'e-Claim',
+    items: [
+      { id: 'hm-1', name: 'การตรวจทางห้องปฏิบัติการตามคู่มือฯ (จ่ายตามราคา FS)', price: 0, unit: 'จ่ายตาม FS', icd10: 'F64.0 / Z71.8', act: 'HOSxP: ผูก ADP + รหัส CPP (H87)' }
+    ]
+  },
+  {
+    id: 'osteo',
+    group: 'adult',
+    title: '29. บริการคัดกรองโรคกระดูกพรุนในสตรีวัยหมดประจำเดือน',
+    target: 'หญิงไทยอายุ 60 ปีขึ้นไป (ประเมิน FRAX ≥ 3%, ตรวจทุก 5 ปี)',
+    program: 'e-Claim',
+    items: [
+      { id: 'os-1', name: 'ตรวจ BMD ด้วยเครื่อง DXA ที่สะโพก (Hip) หรือกระดูกสันหลัง (Spine)', price: 400, unit: 'บาท/ครั้ง', note: 'e-Claim / KTB', icd10: 'Z13.8', act: 'HOSxP: DXA 1 จุด (ICD-9: 88.98)' },
+      { id: 'os-2', name: 'ตรวจ BMD ด้วยเครื่อง DXA ที่สะโพก (Hip) และกระดูกสันหลัง (Spine)', price: 800, unit: 'บาท/ครั้ง', note: 'e-Claim / KTB', icd10: 'Z13.8', act: 'HOSxP: DXA 2 จุด (ICD-9: 88.98)' }
+    ]
+  },
+  {
+    id: 'vaccine-cancel',
+    group: 'adult',
+    title: 'ค่าบริการให้วัคซีนป้องกันโรค (ยกเลิกการเบิกแยกปี 2570)',
+    target: 'ย้ายไปรวมอยู่ในงบเหมาจ่ายรายหัว (PPB) แล้ว (ICD-10 เดิม: Z23–Z27)',
+    program: 'CANCEL',
+    canceled: true,
+    items: []
+  }
+];
+
+const GROUP_LABELS = {
+  pregnant: 'กลุ่มหญิงตั้งครรภ์',
+  children: 'กลุ่มเด็กเล็กอายุ 0–5 ปี และเด็กอายุ 6–12 ปี',
+  adult: 'กลุ่มอายุ 12–59 ปีขึ้นไป / กลุ่มเสี่ยง'
+};
+
+let currentGroup = 'ALL';
+let selectedMap = {};
+
+function getProgramTagClass(prog) {
+  if (prog === 'e-Claim') return 'tag-eclaim';
+  if (prog === 'KTB') return 'tag-ktb';
+  if (prog === 'NPRP') return 'tag-nprp';
+  if (prog === 'NTIP') return 'tag-ntip';
+  return 'tag-cancel';
+}
+
+function formatMoney(n) {
+  return Number(n || 0).toLocaleString('th-TH');
+}
+
+function renderCatalog() {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  const progFilter = document.getElementById('programFilter').value;
+  const container = document.getElementById('catalogContainer');
+  container.innerHTML = '';
+
+  const groupsToShow = currentGroup === 'ALL' ? ['pregnant', 'children', 'adult'] : [currentGroup];
+  let totalRendered = 0;
+
+  groupsToShow.forEach(g => {
+    const matchingServices = SERVICES.filter(s => s.group === g).map(s => {
+      if (s.canceled) {
+        if (progFilter !== 'ALL') return null;
+        if (query && !s.title.toLowerCase().includes(query) && !s.target.toLowerCase().includes(query)) return null;
+        return s;
+      }
+      const items = s.items.filter(it => {
+        const itProg = it.program || s.program;
+        const matchProg = progFilter === 'ALL' || itProg === progFilter;
+        const matchQuery = !query
+          || s.title.toLowerCase().includes(query)
+          || s.target.toLowerCase().includes(query)
+          || it.name.toLowerCase().includes(query)
+          || (it.icd10 && it.icd10.toLowerCase().includes(query))
+          || (it.act && it.act.toLowerCase().includes(query));
+        return matchProg && matchQuery;
+      });
+      if (!items.length) return null;
+      return { ...s, items };
+    }).filter(Boolean);
+
+    if (!matchingServices.length) return;
+
+    const gh = document.createElement('div');
+    gh.className = 'group-header';
+    gh.textContent = GROUP_LABELS[g];
+    container.appendChild(gh);
+
+    matchingServices.forEach(s => {
+      totalRendered++;
+      const card = document.createElement('div');
+      card.className = 'service-card' + (s.canceled ? ' canceled' : '');
+
+      const tagText = s.canceled ? 'ยกเลิกปี 2570 (รวมใน PPB)' : s.program;
+      card.innerHTML = `
+        <div class="service-title-row">
+          <h3 class="service-title">${s.title}</h3>
+          <span class="tag ${getProgramTagClass(s.program)}">${tagText}</span>
+        </div>
+        <div class="service-meta">กลุ่มเป้าหมาย: ${s.target}</div>
+      `;
+
+      s.items.forEach(it => {
+        const isSel = !!selectedMap[it.id];
+        const itProg = it.program || s.program;
+        const row = document.createElement('div');
+        row.className = 'item-row' + (isSel ? ' selected' : '');
+        const priceDisplay = it.price > 0 ? `${formatMoney(it.price)} บาท` : 'ตามอัตรา FS';
+
+        row.innerHTML = `
+          <label class="item-left">
+            <input type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleItem('${s.id}', '${it.id}')" />
+            <div>
+              <div class="item-name">${it.name}</div>
+              <div class="code-pills">
+                ${it.icd10 ? `<span class="code-pill pill-icd">ICD-10: ${it.icd10}</span>` : ''}
+                ${it.act ? `<span class="code-pill pill-act">${it.act}</span>` : ''}
+              </div>
+              <div class="item-note">
+                ช่องทางส่งเบิก: <strong>${itProg}</strong>${it.note ? ' • ' + it.note : ''}
+              </div>
+            </div>
+          </label>
+          <div class="item-price">
+            ${priceDisplay}
+            <span class="item-unit">${it.unit}</span>
+          </div>
+        `;
+        card.appendChild(row);
+      });
+
+      container.appendChild(card);
+    });
+  });
+
+  if (totalRendered === 0) {
+    container.innerHTML = '<div class="filter-card" style="text-align:center;color:#6b7280;">ไม่พบรายการที่ตรงกับเงื่อนไขการค้นหา</div>';
+  }
+}
+
+function toggleItem(serviceId, itemId) {
+  if (selectedMap[itemId]) {
+    delete selectedMap[itemId];
+  } else {
+    const s = SERVICES.find(x => x.id === serviceId);
+    const it = s.items.find(x => x.id === itemId);
+    selectedMap[itemId] = {
+      item: it,
+      serviceTitle: s.title,
+      program: it.program || s.program,
+      qty: 1
+    };
+  }
+  renderCatalog();
+  renderSummary();
+}
+
+function changeQty(itemId, delta) {
+  if (!selectedMap[itemId]) return;
+  selectedMap[itemId].qty += delta;
+  if (selectedMap[itemId].qty <= 0) delete selectedMap[itemId];
+  renderCatalog();
+  renderSummary();
+}
+
+function removeItem(itemId) {
+  delete selectedMap[itemId];
+  renderCatalog();
+  renderSummary();
+}
+
+function clearAll() {
+  selectedMap = {};
+  renderCatalog();
+  renderSummary();
+}
+
+function renderSummary() {
+  const keys = Object.keys(selectedMap);
+  document.getElementById('selectedCount').textContent = `${keys.length} รายการ`;
+  const listEl = document.getElementById('selectedList');
+  const progEl = document.getElementById('programBreakdown');
+
+  if (!keys.length) {
+    listEl.innerHTML = '<div class="empty-state">ยังไม่ได้เลือกรายการ<br>ติ๊กเลือกรายการบริการทางด้านซ้ายได้เลยครับ</div>';
+    progEl.style.display = 'none';
+    document.getElementById('totalAmount').textContent = '0 บาท';
+    return;
+  }
+
+  let total = 0;
+  const byProg = {};
+  listEl.innerHTML = '';
+
+  keys.forEach(k => {
+    const entry = selectedMap[k];
+    const sub = entry.item.price * entry.qty;
+    total += sub;
+    byProg[entry.program] = (byProg[entry.program] || 0) + sub;
+
+    const div = document.createElement('div');
+    div.className = 'sel-item';
+    div.innerHTML = `
+      <div class="sel-item-top">
+        <span>${entry.item.name}</span>
+        <span>${entry.item.price > 0 ? formatMoney(sub) + ' บ.' : 'FS'}</span>
+      </div>
+      <div class="sel-item-codes">
+        ICD-10: <strong>${entry.item.icd10 || '-'}</strong> | ${entry.item.act || ''} | ส่งเบิก: ${entry.program}
+      </div>
+      <div class="sel-item-ctrl">
+        <div class="qty-box">
+          <button class="qty-btn" onclick="changeQty('${k}', -1)">−</button>
+          <span class="qty-val">${entry.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${k}', 1)">+</button>
+        </div>
+        <button class="remove-btn" onclick="removeItem('${k}')">ลบ</button>
+      </div>
+    `;
+    listEl.appendChild(div);
+  });
+
+  progEl.style.display = 'block';
+  progEl.innerHTML = '<div style="font-weight:700;margin-bottom:4px;">สรุปยอดแยกตามโปรแกรมส่งเบิก</div>' +
+    Object.entries(byProg).map(([p, amt]) => `
+      <div class="prog-line"><span>${p}</span><strong>${formatMoney(amt)} บาท</strong></div>
+    `).join('');
+
+  document.getElementById('totalAmount').textContent = `${formatMoney(total)} บาท`;
+}
+
+function copyForLine() {
+  const keys = Object.keys(selectedMap);
+  if (!keys.length) {
+    showToast('กรุณาเลือกรายการก่อนคัดลอกครับ');
+    return;
+  }
+  let total = 0;
+  let lines = ['📋 สรุปรายการขอเบิก PP ปี 2570 (รพ.ค่ายจักรพงษ์)'];
+  keys.forEach((k, idx) => {
+    const e = selectedMap[k];
+    const sub = e.item.price * e.qty;
+    total += sub;
+    const priceText = e.item.price > 0 ? `${formatMoney(sub)} บาท` : 'จ่ายตาม FS';
+    lines.push(`${idx + 1}. ${e.item.name} x${e.qty} = ${priceText} | ICD-10: ${e.item.icd10 || '-'} [${e.program}]`);
+  });
+  lines.push(`💰 รวมทั้งสิ้น: ${formatMoney(total)} บาท`);
+
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    showToast('คัดลอกสรุปส่ง LINE เรียบร้อยแล้ว');
+  }).catch(() => {
+    showToast('ไม่สามารถคัดลอกอัตโนมัติได้');
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 2200);
+}
+
+document.getElementById('searchInput').addEventListener('input', renderCatalog);
+document.getElementById('programFilter').addEventListener('change', renderCatalog);
+document.querySelectorAll('#groupTabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#groupTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentGroup = btn.dataset.group;
+    renderCatalog();
+  });
+});
+
+renderCatalog();
+</script>
+</body>
+</html>
